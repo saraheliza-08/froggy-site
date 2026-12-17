@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join a group on Meet Froggy</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Courgette&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .open { display: block; text-align: center; background: #2F7D4F; color: #fff; text-decoration: none;
+      font-size: 1.2rem; font-weight: 700; padding: 0.9rem 1rem; border-radius: 999px; margin: 1rem 0; }
+    .code { font-size: 2rem; font-weight: 800; letter-spacing: 0.2em; text-align: center; margin: 0.5rem 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="box hero">
+      <h1>Froggy</h1>
+      <img src="froggy.png" alt="Froggy the toad, a simple line drawing">
+      <p id="invite">You’re invited to join a group on Meet Froggy.</p>
+      <a class="open" id="open" href="#">Open in Froggy</a>
+    </section>
+
+    <section class="box">
+      <h2>If the button doesn’t work</h2>
+      <ol>
+        <li>Make sure you have the Meet Froggy app on your phone. If you don’t, ask whoever invited you how to get it.</li>
+        <li>Open Froggy, tap <strong>Join a group</strong> on the home page, and type this code:</li>
+      </ol>
+      <p class="code" id="code">——</p>
+      <p>Invite codes work for 24 hours.</p>
+    </section>
+
+    <nav>
+      <a href="index.html">About Froggy</a>
+      <a href="privacy.html">Privacy policy and terms</a>
+    </nav>
+  </main>
+  <script>
+    // Reads the invite from the link, e.g. join.html?code=ABC234&name=Book%20club&by=Sam,
+    // and opens the same invite in the app. Text is only ever shown with textContent.
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var code = (q.get('code') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+      var name = (q.get('name') || '').slice(0, 100);
+      var by = (q.get('by') || '').slice(0, 60);
+      if (!code) {
+        document.getElementById('invite').textContent = 'This invite link is missing its code. Ask for a new one.';
+        document.getElementById('open').style.display = 'none';
+        return;
+      }
+      document.getElementById('code').textContent = code;
+      var who = by ? by + ' invited you' : 'You’re invited';
+      document.getElementById('invite').textContent =
+        who + (name ? ' to join “' + name + '” on Meet Froggy.' : ' to join a group on Meet Froggy.');
+      var params = new URLSearchParams();
+      if (name) params.set('name', name);
+      if (by) params.set('by', by);
+      var app = 'froggy://join/' + encodeURIComponent(code) + (params.toString() ? '?' + params.toString() : '');
+      var link = document.getElementById('open');
+      link.href = app;
+      // Try to open the app straight away; the button is there if this is blocked.
+      setTimeout(function () { location.href = app; }, 300);
+    })();
+  </script>
+</body>
+</html>

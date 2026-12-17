@@ -23,7 +23,7 @@ main { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; display: grid;
 }
 .hero { text-align: center; }
 .hero img { width: 180px; max-width: 60%; }
-h1 { font-family: "Dancing Script", cursive; font-size: 44px; margin: 4px 0; font-weight: 700; }
+h1 { font-family: "Courgette", cursive; font-size: 42px; margin: 4px 0; font-weight: 400; }
 h2 { font-size: 22px; margin: 0 0 4px; }
 h3 { font-size: 17px; margin: 16px 0 6px; }
 p { margin: 6px 0; }
